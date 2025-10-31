@@ -1,0 +1,262 @@
+
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blog Saytı</title>
+<style>
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f9fafb;
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+  }
+
+  header {
+    width: 100%;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #ddd;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    background: white;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+  }
+
+  header a {
+    font-family: 'Brush Script MT', cursive;
+    font-size: 1.5rem;
+    color: #333;
+    text-decoration: none;
+  }
+
+  .lang-switch {
+    display: flex;
+    gap: 8px;
+    margin-right: 30px;
+  }
+
+  .lang-switch img {
+    width: 40px;
+    height: auto;
+    cursor: pointer;
+    object-fit: contain;
+    border-radius: 6px;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  }
+
+  .lang-switch img:hover {
+    transform: scale(1.1);
+    box-shadow: 0 3px 8px rgba(0,0,0,0.25);
+  }
+
+  main {
+    margin-top: 120px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  h1 {
+    font-size: 2rem;
+    margin-bottom: 40px;
+    width: 90%;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .slider {
+    width: 600px;
+    max-width: 90%;
+    height: 350px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .slide {
+    position: absolute;
+    top: 0;
+    left: 100%;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    transition: left 0.5s ease-in-out;
+    border-radius: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    cursor: pointer;
+  }
+
+  .slide.active {
+    left: 0;
+  }
+
+  .caption {
+    width: 100%;
+    text-align: center;
+    background: rgba(0,0,0,0.6);
+    color: #fff;
+    font-weight: bold;
+    padding: 15px 0;
+    border-radius: 0 0 15px 15px;
+    font-size: 1.2rem;
+    pointer-events: none; /* klik captiona təsir etməsin */
+  }
+
+  /* İstiqamət oxları */
+  .arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 2rem;
+    color: rgba(255,255,255,0.8);
+    background: rgba(0,0,0,0.3);
+    padding: 5px 10px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: none; /* default gizli */
+    z-index: 10;
+    user-select: none;
+  }
+
+  .slider:hover .arrow {
+    display: block;
+  }
+
+  .arrow.left { left: 10px; }
+  .arrow.right { right: 10px; }
+
+  @media (max-width: 768px) {
+    h1 {
+      font-size: 1.5rem;
+    }
+    .slider {
+      height: 250px;
+    }
+    .caption {
+      font-size: 1rem;
+      padding: 10px 0;
+    }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="header-left" style="display:flex; align-items:center; gap:10px;">
+    <a href="about.html">by Aysu Mirzali</a>
+    <img src="icon.jpg" alt="Bloglar" style="width:24px; height:24px; cursor:pointer;" onclick="window.location.href='blogs.html'">
+  </div>
+  <div class="lang-switch">
+    <img src="https://flagcdn.com/h40/az.png" alt="AZ" onclick="changeLang('az')">
+    <img src="https://flagcdn.com/h40/gb.png" alt="EN" onclick="changeLang('en')">
+  </div>
+</header>
+
+
+<main>
+  <h1>Blog saytıma xoş gəlmisiniz!</h1>
+  <div class="slider" id="slider">
+    <div class="arrow left" id="prev">&#10094;</div>
+    <div class="arrow right" id="next">&#10095;</div>
+
+    <div class="slide active" style="background-image: url('image.jpg');" onclick="window.location.href='blog1.html'">
+      <div class="caption">Blog 1</div>
+    </div>
+    <div class="slide" style="background-image: url('image2.jpg');" onclick="window.location.href='blog2.html'">
+      <div class="caption">Blog 2</div>
+    </div>
+    <div class="slide" style="background-image: url('image3.jpg');" onclick="window.location.href='blog3.html'">
+      <div class="caption">Blog 3</div>
+    </div>
+  </div>
+</main>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  const prev = document.getElementById('prev');
+  const next = document.getElementById('next');
+  const slider = document.getElementById('slider');
+  let current = 0;
+  let startX = 0;
+  let endX = 0;
+
+  function showSlide(nextIndex) {
+    slides[current].classList.remove('active');
+    slides[nextIndex].classList.add('active');
+    current = nextIndex;
+  }
+
+  function nextSlide() {
+    showSlide((current + 1) % slides.length);
+  }
+
+  function prevSlide() {
+    showSlide((current - 1 + slides.length) % slides.length);
+  }
+
+  // Avtomatik slide
+  let slideInterval = setInterval(nextSlide, 5000);
+
+  // Oxlara klik
+  next.addEventListener('click', () => {
+    nextSlide();
+    resetInterval();
+  });
+
+  prev.addEventListener('click', () => {
+    prevSlide();
+    resetInterval();
+  });
+
+  function resetInterval() {
+    clearInterval(slideInterval);
+    slideInterval = setInterval(nextSlide, 5000);
+  }
+
+  // Drag / swipe funksiyası
+  slider.addEventListener('touchstart', e => {
+    startX = e.touches[0].clientX;
+  });
+
+  slider.addEventListener('touchend', e => {
+    endX = e.changedTouches[0].clientX;
+    if (startX - endX > 50) {
+      nextSlide();
+      resetInterval();
+    } else if (endX - startX > 50) {
+      prevSlide();
+      resetInterval();
+    }
+  });
+
+  function changeLang(lang) {
+    if (lang === 'en') {
+      window.location.href = '/en/home_en.html';
+    } else {
+      window.location.href = '/index.html';
+    }
+  }
+</script>
+</body>
+</html>
